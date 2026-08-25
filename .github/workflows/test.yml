@@ -9,5 +9,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: brew tap FlightCatcher/vela
+      - run: brew trust FlightCatcher/vela
       - run: brew install --cask vela
       - run: test -d /Applications/VELA.app
