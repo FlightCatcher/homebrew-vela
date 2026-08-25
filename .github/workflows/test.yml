@@ -1,0 +1,14 @@
+name: Test VELA Cask
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  install:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew style --cask Casks/vela.rb
+      - run: brew tap FlightCatcher/vela
+      - run: brew install --cask vela
+      - run: test -d /Applications/VELA.app
